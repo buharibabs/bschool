@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MY PORTAL BABS</title>
+
+  
+  <style>
+    /* Reset & base */
+    :root{
+      --bg: #d1e4fd;
+      --card: #ffffff;
+      --muted: black;
+      --accent: #0f4c81;
+      --accent-2: #0fb6a8;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 14px;
+      --shadow: 0 6px 18px rgba(15,20,30,0.08);
+    
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#c1c1c2 0%,var(--bg) 100%);
+      color:#050811;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      
+    }
+
+    /* Layout */
+    .container{
+      max-width:1100px;
+      margin:36px auto;
+      padding:24px;
+    }
+
+    header.site-header{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .logo{
+      width:8vw; max-width: 80px;
+      height:8vh; max-height: 80px;
+      border-radius:14px;
+            display:grid;
+      place-items:center;
+      color:white;
+    
+      box-shadow: var(--shadow);
+      background-image: url(https://cdn.dribbble.com/userupload/43756130/file/original-46bb51f13b48cfdf6c0511eabf4cd6b0.jpg?resize=400x0);
+      background-size: 100% 100%;
+    }
+    .brand h1{
+      font-size:3vh;
+      margin:0;
+      letter-spacing:-0.2px;
+    }
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Layout grid */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:22px;
+      margin-top:22px;
+    }
+
+    /* Left column - main info */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+    }
+    .about h2{margin:0 0 6px 0;
+       
+    background-size: cover;
+    }
+    .about p{color:var(--muted); margin:0 0 12px 0}
+    .history{
+      display:flex;
+      gap:16px;
+      margin-top:12px;
+      align-items:flex-start;
+    }
+    
+
+
+    /* Principal */
+    .principal{
+      display:flex;
+      gap:16px;
+      margin-top:14px;
+      align-items:center;
+    }
+    .principal .pp{
+      width:120px;
+      height:120px;
+      border-radius:12px;
+      overflow:hidden;
+      flex-shrink:0;
+      box-shadow: 0 8px 30px rgba(15,20,30,0.08);
+    }
+    .principal .pp img{width:100%;height:100%;object-fit:cover}
+    .principal-info h3{margin:0}
+    .principal-info p{margin:6px 0 0 0;color:var(--muted);font-size:14px}
+
+    /* Mission/Vision */
+    .mv-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:16px;
+    }
+    .mv{
+      background: linear-gradient(180deg, rgba(15,76,129,0.03), rgba(15,76,129,0.01));
+      border-radius:10px;
+      padding:12px;
+      min-height:90px;
+    }
+    .mv h4{margin:0 0 6px 0;color:var(--accent)}
+    .mv p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Right column - Login + photos */
+    .side{
+
+      position:sticky;
+      top:24px;
+      align-self:start;
+   
+    }
+    .login-card{
+      padding:18px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(15,76,129,0.03), rgba(15,76,129,0.01));
+    }
+    .login-card h3{margin:0 0 10px 0}
+    .field{margin-bottom:12px}
+    .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .field input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid #e8edf4;
+      background:var(--card);
+      font-size:14px;
+      outline:none;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      border:none;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      padding:12px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 8px 18px rgba(15,76,129,0.12);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(15,76,129,0.09);
+      box-shadow:none;
+      font-weight:600;
+    }
+    .small-muted{font-size:13px;color:var(--muted);margin-top:8px}
+
+    
+    /* Footer */
+    footer{margin-top:24px;color:var(--muted);font-size:13px;text-align:center;padding-bottom:28px}
+
+    /* Error */
+    .error{
+      margin-top:8px;color:#9b1c1c;background:#fff1f1;padding:10px;border-radius:8px;font-size:13px;
+      border:1px solid #ffd6d6;
+    }
+
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      .side{position:relative; top:auto}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:520px){
+      .brand h1{font-size:16px}
+      .history img{width:120px;height:90px}
+      .principal .pp{width:96px;height:96px}
+      .mv-grid{grid-template-columns:1fr}
+      .gallery img{height:72px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+            <img src="" alt="">
+        </div>
+        <div>
+          <h1>BUHARI BAFFA INTERNATIONAL SCHOOL</h1>
+          <p>Excellence • Integrity • Community</p>
+        </div>
+      </div>
+
+      <div style="text-align:right">
+        <p style="margin:0;color:var(--muted);font-size:13px">Student Portal</p>
+        <p style="margin:6px 0 0 0;color:var(--muted);font-size:12px">Secure students pages</p>
+      </div>
+    </header>
+
+    <main class="grid" role="main">
+      <!-- LEFT: About etc -->
+      <section class="card about" aria-labelledby="about-heading">
+        <h2 id="about-heading"><i>Welcome to the Students Portal</i></h2>
+        <p>This portal provides students  with quick and easy access to important school services and information. It includes the following features:
+<p><i><b>Secure Student Login:</i></b> Users can enter their full name and password to access their personal portal.
+
+<br><b><i>Online Payment:</i></b> Students can make payments easily through the Quick Links section.
+
+<br><b><i>Admin Contact:</i></b> Users can contact school administration for inquiries or support.
+
+<br><b><i>School Gallery:</i></b> View pictures and media from school activities and events.
+
+<br><b><i>Student Registration:</i></b> New students can be registered by contacting the administration.</p>
+  </p>
+
+        <div class="history">
+         
+          <div>
+           
+        </div>
+
+        <div class="principal" style="margin-top:18px">
+          <div class="pp" aria-hidden="true">
+            <!-- inline placeholder portrait -->
+            <img src="bas.jpg" alt="Principal portrait placeholder">
+          </div>
+
+          
+
+        <div class="mv-grid" style="margin-top:18px">
+          <div class="mv">
+            <h4>Mission</h4>
+            <p>To nurture confident, curious and compassionate learners prepared to thrive in a changing world.</p>
+          </div>
+          <div class="mv">
+            <h4>Vision</h4>
+            <p>To be a leading school recognized for excellence in teaching, community engagement, and ethical leadership.</p>
+          </div>
+        </div>
+
+       
+
+      </section>
+
+      <!-- RIGHT: login etc -->
+      <aside class="side">
+        <div class="card login-card" aria-labelledby="login-heading">
+          <h3 id="login-heading">Student Login</h3>
+          <p class="small-muted">Enter your full name (username) and password to access your personal student page.</p>
+
+          <div style="margin-top:10px">
+            <div class="field">
+              <form id="loginForm">
+    <label><b>full name:</b></label><br>
+    <input type="text" id="username" required><br><br>
+
+    <label><b>Password:</b></label><br>
+    <input type="password" id="password" required><br><br>
+
+    
+ 
+
+            <div style="display:flex;gap:8px;align-items:center">
+              <button id="loginBtn" class="btn" type="submit">Login</button>
+            
+            </div>
+ </form>
+              <p class="small-muted" style="margin-top:12px">If you cannot access your page, contact administration on WhatsApp via the link below.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h4 style="margin-top:0;margin-bottom:8px">Quick Links</h4>
+          <i><ul style="margin:0;padding-left:18px;color:var(--muted)">
+            <li><a href="plogin.html">school fee payment</a></li>
+            <li><a href="school_gallery.html">school gallery</a></li>
+            <li><a href="https://wa.me/2348084000642" target="_blank">Contact administration on WhatsApp</a></li>
+
+          </ul></i>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> BuhariBaffa International School — All rights reserved.
+    </footer>
+  </div>
+
+ 
+    <script>
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!username || !password) { alert('Enter both fields'); return; }
+
+      // send AJAX request to student_login.php
+      const resp = await fetch('student_login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await resp.json();
+      if (data.success) {
+        // server tells us where to go (dynamic PHP page or static file)
+        window.location.href = data.redirect;
+      } else {
+        alert(data.message || 'Login failed');
+      }
+    });
+  </script>
+</body>
+</html>

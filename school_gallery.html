@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>School Gallery</title>
+
+<style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Poppins", sans-serif;
+        background: #bebec0;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #111;
+        letter-spacing: 0.5px;
+        text-shadow: 8PX 8PX 8PX;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+    }
+
+    .gallery img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        transition: 0.3s ease;
+        cursor: pointer;
+    }
+
+    .gallery img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+
+    /* Lightbox popup */
+    .popup {
+        position: fixed;
+        top: 0; 
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.85);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+    }
+
+    .popup img {
+        width: 90%;
+        max-width: 480px;
+        border-radius: 20px;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to   { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>School Photo Gallery</h1>
+
+<div class="gallery">
+    <!-- Replace these with your own image links -->
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRStwacRmmZUJ1D2Q0T4R9TeCnw-Rs0jqfb5Q&s" alt="">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuxC9jJwdRrroEcpi8xyRZ2yyw7uKfNP_dPQ&s" alt="">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0oUvNu04aYgpt47jqIKHDSxtTzF-3Vk3SSA&s" alt="">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBPniinHIzYYJlF-KcU1lcznN9pOHJ73RqIw&s" alt="">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTECupuwK7mWNpp43UUqj419M4u5Gh4WTAdGQ&s" alt="">
+    <img src="https://media.istockphoto.com/id/624652586/photo/computers-in-classroom-on-high-school.jpg?s=612x612&w=0&k=20&c=33sWvB34qocGvcAoPzPR1OAB2nMbiruCxdox5sNIruQ=" alt="">
+</div>
+
+<!-- Popup Lightbox -->
+<div class="popup" id="popup">
+    <img id="popup-img" src="">
+</div>
+
+<script>
+    const galleryImages = document.querySelectorAll('.gallery img');
+    const popup = document.getElementById('popup');
+    const popupImg = document.getElementById('popup-img');
+
+    galleryImages.forEach(img => {
+        img.addEventListener('click', () => {
+            popup.style.display = 'flex';
+            popupImg.src = img.src;
+        });
+    });
+
+    popup.addEventListener('click', () => {
+        popup.style.display = 'none';
+    });
+</script>
+
+</body>
+</html>
